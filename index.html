@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Донат Мағоза</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #fff; padding: 16px; }
+    .card { background: #1e293b; padding: 14px; border-radius: 12px; margin-bottom: 12px; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>Донат бозиҳо</h2>
+  <div id="user"></div>
+
+  <div class="card">
+    <h3>Free Fire — 100 Алмос</h3>
+    <input id="playerId" placeholder="ID-и бозигарро ворид кунед" style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:0;" />
+    <button onclick="sendOrder('ff_100')">Фармоиш додан</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const u = tg.initDataUnsafe?.user;
+    document.getElementById("user").innerText = u ? `Салом, ${u.first_name} (ID: ${u.id})` : "Дар Telegram кушоед";
+
+    function sendOrder(itemCode) {
+      const playerId = document.getElementById("playerId").value.trim();
+      if (!playerId) return alert("ID-и бозигарро нависед!");
+
+      // Фиристодани фармоиш ба боти мавҷуда
+      tg.sendData(JSON.stringify({ item: itemCode, player_id: playerId }));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
